@@ -56,10 +56,9 @@ casperlabs-client \
     --host deploy.casperlabs.io \
     --port 40401 \
     bond \
-    --amount 10000000000 \
-    --nonce 1 \
-    --private-key ./keys/account.priv \
-    --session contracts/pos.wasm
+    --payment-amount 1 \
+    --amount 10000 \
+    --private-key ./keys/account.priv
 
 # Check state of account
 casperlabs-client \
