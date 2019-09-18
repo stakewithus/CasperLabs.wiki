@@ -56,8 +56,91 @@ casperlabs-client \
     --host deploy.casperlabs.io \
     --port 40401 \
     bond \
-    --amount 1000000 \
+    --amount 10000000000 \
     --nonce 1 \
     --private-key ./keys/account.priv \
     --session contracts/pos.wasm
+
+# Check state of account
+casperlabs-client \
+    --host deploy.casperlabs.io \
+    --port 40401 \
+    query-state \
+    --block-hash 9e8d884d2ad8e93cf7d9d5c20ffe9dda5d8ecbf52e055708641cad0b5e6e84e7 \
+    --key 932964fb2b9a517a9bbf763bfb055d5d4299c293c8ad9fcac31278e0d88911d6 \
+    --type address
+## Sample Output
+account {
+  public_key: "932964fb2b9a517a9bbf763bfb055d5d4299c293c8ad9fcac31278e0d88911d6"
+  nonce: 0
+  purse_id {
+    uref: "30c4e2d3583677d92e7529f14099757b599de22b65a1a02e97513258761076f6"
+    access_rights: READ_ADD_WRITE
+  }
+  known_urefs {
+    name: "mint"
+    key {
+      uref {
+        uref: "6237d9e60c5ae04cc700463e58edbda16b3a766407a3d6280ce766a1d5de399e"
+        access_rights: READ
+      }
+    }
+  }
+  known_urefs {
+    name: "pos"
+    key {
+      uref {
+        uref: "1140d9846ed9047b8818f548a1ba514fc5a429e3b60198bdb66c8f5f9b458a82"
+        access_rights: READ
+      }
+    }
+  }
+  known_urefs {
+    name: "uref-3fc74dfdafa61a758d8e61d53e2096b6d7a769e9887e84fcf2ac811b6a0726c0-001"
+    key {
+      uref {
+        uref: "3fc74dfdafa61a758d8e61d53e2096b6d7a769e9887e84fcf2ac811b6a0726c0"
+        access_rights: READ
+      }
+    }
+  }
+  known_urefs {
+    name: "uref-e953a1dc4fa8ac8c7e1676f2af1ad5a8cd1a53029f3638e6e1e16314faa07c87-007"
+    key {
+      uref {
+        uref: "e953a1dc4fa8ac8c7e1676f2af1ad5a8cd1a53029f3638e6e1e16314faa07c87"
+        access_rights: READ
+      }
+    }
+  }
+  associated_keys {
+    public_key: "932964fb2b9a517a9bbf763bfb055d5d4299c293c8ad9fcac31278e0d88911d6"
+    weight: 1
+  }
+  action_thresholds {
+    deployment_threshold: 1
+    key_management_threshold: 1
+  }
+  account_activity {
+    key_management_last_used: 0
+    deployment_last_used: 0
+    inactivity_period_limit: 100
+  }
+}
+# Check uref of account pos
+casperlabs-client \
+    --host deploy.casperlabs.io \
+    --port 40401 \
+    query-state \
+    --block-hash 9e8d884d2ad8e93cf7d9d5c20ffe9dda5d8ecbf52e055708641cad0b5e6e84e7 \
+    --key 1140d9846ed9047b8818f548a1ba514fc5a429e3b60198bdb66c8f5f9b458a82 \
+    --type uref
+
+casperlabs-client \
+    --host deploy.casperlabs.io \
+    --port 40401 \
+    query-state \
+    --block-hash 9e8d884d2ad8e93cf7d9d5c20ffe9dda5d8ecbf52e055708641cad0b5e6e84e7 \
+    --key e953a1dc4fa8ac8c7e1676f2af1ad5a8cd1a53029f3638e6e1e16314faa07c87 \
+    --type uref
 ```
