@@ -143,3 +143,34 @@ casperlabs-client \
     --key e953a1dc4fa8ac8c7e1676f2af1ad5a8cd1a53029f3638e6e1e16314faa07c87 \
     --type uref
 ```
+
+# 4. Run the Node
+```bash
+mkdir /opt/casper-data
+casperlabs-engine-grpc-server ~/opt/casper-data/.casper-node.sock
+```
+
+```bash
+casperlabs-node run \
+    --server-data-dir /opt/casper-data \
+    --tls-key /opt/casper-hack/keys/node.key.pem \
+    --tls-certificate /opt/casper-hack/keys/node.certificate.pem \
+    --casper-validator-private-key-path /opt/casper-hack/keys/validator-private.pem \
+    --casper-validator-public-key-path /opt/casper-hack/keys/validator-public.pem \
+    --server-bootstrap "casperlabs://a605c8ddc4ed3dc9b881bfe006cc8175fb31e125@100.24.117.48?protocol=40400&discovery=40404"
+
+casperlabs-client \
+    --host deploy.casperlabs.io \
+    --port 40401 \
+    balance \
+    --address 932964fb2b9a517a9bbf763bfb055d5d4299c293c8ad9fcac31278e0d88911d6 \
+    --block-hash b43f7a4c9282c285f3bdbedea3526fdcae4bc35d56d7b2945a5e4e8aa2e78cf7
+
+casperlabs-client \
+    --host deploy.casperlabs.io \
+    --port 40401 \
+    balance \
+    --address 2ce8472214d2c8127d869194775592224ef399cd30b5a703fab41ba848d60de9 \
+    --block-hash b43f7a4c9282c285f3bdbedea3526fdcae4bc35d56d7b2945a5e4e8aa2e78cf7
+
+```
